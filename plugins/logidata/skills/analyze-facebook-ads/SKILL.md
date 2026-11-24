@@ -155,7 +155,10 @@ tạo, không xoá, không sửa nội dung.
    cent — 50 USD là `5000`). Đổi đúng loại ngân sách đối tượng đang dùng (đang daily thì
    gửi daily). Mỗi lệnh chỉ **tăng tối đa 3 lần** ngân sách hiện tại; giảm thì không giới
    hạn.
-4. Lệnh ghi cần key nấc Đầy đủ và đã bật quyền ghi Facebook Ads; lỗi
+4. Lệnh ghi đi qua tool **`write_endpoint`** (`call_endpoint` chỉ đọc, từ chối lệnh ghi):
+   `write_endpoint(provider="facebook-ads", path="/{target_id}", method="POST",
+   params={"target_id": "<ID>", "status": "PAUSED"})` — hoặc `"daily_budget": "500000"`.
+   Lệnh ghi cần key nấc Đầy đủ và đã bật quyền ghi Facebook Ads; lỗi
    `write_not_enabled` thì báo khách bật trong portal, không thử đường khác.
 5. Sau khi gọi, đọc lại đối tượng để xác nhận giá trị mới rồi mới báo xong.
 
