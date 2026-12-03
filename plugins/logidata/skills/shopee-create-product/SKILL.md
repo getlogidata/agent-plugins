@@ -31,14 +31,17 @@ portal.logidata.vn, đừng thử lại.
 | Danh mục lá | `/api/v2/product/category_recommend` (theo `item_name`) hoặc `/api/v2/product/get_category` |
 | Thuộc tính bắt buộc | `/api/v2/product/get_attribute_tree` (`category_id_list`) |
 | Thương hiệu | `/api/v2/product/get_brand_list` (`brand_id = 0` = No Brand) |
+| Mẫu bảng size | `/api/v2/product/get_size_chart_list` (`category_id`, `page_size`) |
 | Kênh vận chuyển | `/api/v2/logistics/get_channel_list` (lấy `logistic_id` đang bật) |
 | Phân loại chuẩn | `/api/v2/product/get_variation_tree` (`category_id`) - chỉ khi có phân loại |
 
 Chỉ dùng **danh mục lá**. Thuộc tính có `is_mandatory: true` phải có trong `attribute_list`.
 `get_variation_tree` trả phân loại trong `data.standardise_variation_list` (không phải `response`).
 `logistic_info`: chỉ dùng kênh shop dùng được - chép `logistic_info` của một sản phẩm có sẵn
-(`get_item_base_info`) là cách chắc nhất. Danh mục bắt buộc bảng size (nhiều danh mục thời trang)
-chưa tạo được qua Logidata - báo người dùng chọn danh mục khác hoặc tạo trên Seller Center.
+(`get_item_base_info`) là cách chắc nhất. Danh mục thời trang thường bắt buộc **bảng size**: thêm
+`size_chart_info` với đúng một trong hai - `{"size_chart": "<image_id>"}` (ảnh bảng size, tải
+bằng upload_image cùng lượt với ảnh sản phẩm) hoặc `{"size_chart_id": n}` (mẫu của shop, tra
+bằng `/api/v2/product/get_size_chart_list`). Hỏi người dùng ảnh bảng size khi lập bản nháp.
 
 ## Bước 2 - bản nháp, chờ đồng ý
 
