@@ -42,13 +42,14 @@ Kiểm tra: gõ `/logidata:setup` (Claude Code) hoặc `$setup` (Codex).
 
 ## Có gì trong plugin
 
-11 skill, chia ba nhóm:
+13 skill, chia bốn nhóm:
 
 | Nhóm | Skill |
 |---|---|
 | **Vận hành** (gõ tay) | `setup` · `quota` · `doctor` |
-| **Phân tích** (trợ lý tự gọi) | `analyze-ads` · `analyze-orders` · `reconcile-finance` · `unify-platforms` · `analyze-youtube` · `analyze-search` |
+| **Phân tích** (trợ lý tự gọi) | `analyze-ads` · `analyze-facebook-ads` · `analyze-orders` · `reconcile-finance` · `unify-platforms` · `analyze-youtube` · `analyze-search` |
 | **Tích hợp** | `generate-client` · `export-data` |
+| **Thao tác** (khi bạn yêu cầu và đồng ý) | `shopee-create-product` |
 
 Kèm subagent `logidata-analyst` cho báo cáo nhiều bước — nó hấp thụ JSON thô để
 ngữ cảnh chính chỉ nhận kết luận và file.
@@ -66,7 +67,7 @@ plugins/logidata/
 ├── .claude-plugin/plugin.json      manifest Claude + userConfig (API key phương án phụ)
 ├── .codex-plugin/plugin.json       manifest Codex (skills + interface, KHÔNG khai mcpServers)
 ├── .mcp.json                       trỏ tới mcp.logidata.vn — chỉ Claude Code đọc
-├── skills/                         11 skill, dùng chung cho Claude và Codex
+├── skills/                         13 skill, dùng chung cho Claude và Codex
 │   └── {setup,quota,doctor}/agents/openai.yaml   chặn Codex tự gọi (Claude dùng frontmatter)
 └── agents/logidata-analyst.md      subagent (chỉ Claude Code đọc)
 ```

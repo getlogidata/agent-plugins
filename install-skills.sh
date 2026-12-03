@@ -3,7 +3,7 @@
 #
 # VÌ SAO CÓ FILE NÀY: Codex IDE extension KHÔNG nạp plugin — chỉ ChatGPT
 # web/desktop/mobile và Codex CLI mới nạp. Nhưng nó CÓ đọc skill ở phạm vi USER
-# (`~/.agents/skills/`). Script này trỏ 11 skill của plugin vào đó, nên khách VS
+# (`~/.agents/skills/`). Script này trỏ các skill của plugin vào đó, nên khách VS
 # Code có đủ skill mà không cần plugin.
 #
 # ĐỪNG cài cùng lúc với plugin (`codex plugin add logidata@logidata`) — mỗi skill
