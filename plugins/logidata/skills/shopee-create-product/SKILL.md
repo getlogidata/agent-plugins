@@ -32,9 +32,13 @@ portal.logidata.vn, đừng thử lại.
 | Thuộc tính bắt buộc | `/api/v2/product/get_attribute_tree` (`category_id_list`) |
 | Thương hiệu | `/api/v2/product/get_brand_list` (`brand_id = 0` = No Brand) |
 | Kênh vận chuyển | `/api/v2/logistics/get_channel_list` (lấy `logistic_id` đang bật) |
-| Phân loại chuẩn | `/api/v2/product/get_variations` (`category_id`) - chỉ khi có phân loại |
+| Phân loại chuẩn | `/api/v2/product/get_variation_tree` (`category_id`) - chỉ khi có phân loại |
 
 Chỉ dùng **danh mục lá**. Thuộc tính có `is_mandatory: true` phải có trong `attribute_list`.
+`get_variation_tree` trả phân loại trong `data.standardise_variation_list` (không phải `response`).
+`logistic_info`: chỉ dùng kênh shop dùng được - chép `logistic_info` của một sản phẩm có sẵn
+(`get_item_base_info`) là cách chắc nhất. Danh mục bắt buộc bảng size (nhiều danh mục thời trang)
+chưa tạo được qua Logidata - báo người dùng chọn danh mục khác hoặc tạo trên Seller Center.
 
 ## Bước 2 - bản nháp, chờ đồng ý
 
@@ -53,7 +57,7 @@ SKU từng model). Hỏi người dùng đồng ý. **Không gọi lệnh ghi n�
    `item_sku`. Không gửi `item_status` (Logidata đặt UNLIST). Lấy `response.item_id`.
 3. **Chờ ít nhất 5 giây.**
 4. **Khai phân loại** (nếu có): path `/api/v2/product/init_tier_variation`, body gồm
-   `item_id`, `standardise_tier_variation` (1-2 tầng, `variation_id` từ `get_variations`,
+   `item_id`, `standardise_tier_variation` (1-2 tầng, `variation_id` từ `get_variation_tree`,
    mỗi lựa chọn có `variation_option_id` hoặc `variation_option_name`), `model` (tối đa 50,
    mỗi model `tier_index`, `original_price`, `model_sku`, `seller_stock: [{"stock": n}]`).
    **Không** dùng `tier_variation` (cấu trúc cũ).
@@ -63,6 +67,7 @@ SKU từng model). Hỏi người dùng đồng ý. **Không gọi lệnh ghi n�
 | Kết quả | Làm gì |
 |---|---|
 | `422 write_body_invalid` | Đọc `error.problems`, sửa **tất cả** các mục, gửi lại |
+| `error: "error_busi"` (HTTP 200) | Đọc `message`: thường kênh vận chuyển không hợp lệ hoặc danh mục cần bảng size |
 | `error: "error_param"` (HTTP 200, có `logidata_hint`) | Thường thiếu thuộc tính bắt buộc: tra lại `get_attribute_tree`, bổ sung, gửi lại `add_item` |
 | `409 duplicate_sku` | Sản phẩm đã có (`error.item_id`). Báo người dùng, **không** tạo thêm |
 | `409 duplicate_in_progress` | Một lệnh cùng SKU vừa gửi. Kiểm kết quả lệnh đó, không gửi lại ngay |
