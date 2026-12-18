@@ -1,11 +1,8 @@
 {
   "mcpServers": {
     "logidata": {
-      "url": "${user_config.mcp_url}",
       "type": "http",
-      "headers": {
-        "Authorization": "Bearer ${user_config.api_key}"
-      }
+      "url": "https://mcp.logidata.vn/mcp"
     }
   }
 }

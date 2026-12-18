@@ -3,7 +3,7 @@
 Plugin và marketplace chính thức của [Logidata](https://logidata.vn) — đưa dữ liệu
 thương mại điện tử và quảng cáo của bạn vào trợ lý AI qua MCP.
 
-> **Trạng thái: 0.1.0 — Plugin cho Claude Code và Codex đã dựng đủ, cài chạy được.**
+> **Trạng thái: 0.1.2 — Plugin cho Claude Code và Codex đã dựng đủ, cài chạy được.**
 
 ## Cách hoạt động
 
@@ -64,9 +64,9 @@ Google Ads · YouTube · Google Search Console · Google Sheets.
 .agents/plugins/marketplace.json    marketplace cho Codex
 install-skills.ps1 / .sh            cài skill USER cho Codex IDE (không nạp plugin)
 plugins/logidata/
-├── .claude-plugin/plugin.json      manifest Claude + userConfig (API key phương án phụ)
+├── .claude-plugin/plugin.json      manifest Claude
 ├── .codex-plugin/plugin.json       manifest Codex (skills + interface, KHÔNG khai mcpServers)
-├── .mcp.json                       trỏ tới mcp.logidata.vn — chỉ Claude Code đọc
+├── .mcp.json                       trỏ tới mcp.logidata.vn (OAuth, khớp connector trong danh bạ Claude)
 ├── skills/                         13 skill, dùng chung cho Claude và Codex
 │   └── {setup,quota,doctor}/agents/openai.yaml   chặn Codex tự gọi (Claude dùng frontmatter)
 └── agents/logidata-analyst.md      subagent (chỉ Claude Code đọc)

@@ -52,9 +52,8 @@ jobs:
           done
           exit $fail
 
-      # Manifest Codex KHÔNG được khai `mcpServers`: `.mcp.json` dùng chung với
-      # Claude và chứa ${user_config.api_key}, thứ chỉ Claude Code thay thế.
-      # Khai ở Codex là gửi nguyên văn chuỗi đó làm header Authorization.
+      # Manifest Codex KHÔNG được khai `mcpServers`: phía ChatGPT/Codex, khách tự
+      # thêm connector Logidata (OAuth) — plugin Codex chỉ ship `skills/`.
       - name: Codex không khai mcpServers
         run: |
           f=plugins/logidata/.codex-plugin/plugin.json

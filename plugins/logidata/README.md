@@ -7,17 +7,10 @@ Cần **hai mảnh**: trình kết nối (lo dữ liệu) + plugin này (lo kỹ
 
 ## Cài trong 3 bước
 
-**1. Kết nối Logidata trên [claude.ai](https://claude.ai)** → Cài đặt → Trình kết
-nối → Thêm trình kết nối tuỳ chỉnh:
-
-| Ô | Điền |
-|---|---|
-| Địa chỉ máy chủ MCP | `https://mcp.logidata.vn/mcp` |
-| Client ID *(mục nâng cao)* | `claude-ai` |
-| Client Secret | để trống |
-
-Đăng nhập Logidata → Đồng ý. Claude Code trên máy tự thừa hưởng — không phải dán
-key vào đâu. *(Cần gói Claude Pro/Max/Team/Enterprise.)*
+**1. Kết nối Logidata trên [claude.ai](https://claude.ai)** — mở
+[trình kết nối Logidata trong danh bạ](https://claude.ai/directory/connectors/logidata)
+→ **Kết nối** → đăng nhập Logidata → Đồng ý. Claude Code và Cowork trên máy tự
+thừa hưởng — không phải dán key vào đâu. *(Cần gói Claude Pro/Max/Team/Enterprise.)*
 
 **2. Cài plugin:**
 

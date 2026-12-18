@@ -69,7 +69,7 @@ vào đó:
 |---|---|---|
 | Không thấy tool Logidata nào / "app not found" | trình kết nối chưa đăng ký, hoặc đã xoá phía ChatGPT | Đăng ký lại: Cài đặt → Trình kết nối → Chế độ nhà phát triển. Xem `docs.logidata.vn/mcp`. |
 | 401 dù đã bấm Đồng ý | key "ChatGPT (OAuth)" đã bị **Thu hồi** ở portal `/keys` | Đăng nhập & đồng ý lại. Key mới được phát, key cũ tự chết. |
-| Lỗi xác thực kèm chuỗi `${user_config.api_key}` xuất hiện nguyên văn | plugin cấu hình sai (khai MCP server thay vì app connector) | Lỗi phía Logidata — báo lại, đừng thử cấu hình tay. |
+| Trình kết nối `logidata` của plugin báo "Chưa kết nối" | chưa đăng nhập OAuth | Bấm **Kết nối** ở [claude.ai/directory/connectors/logidata](https://claude.ai/directory/connectors/logidata), đăng nhập Logidata → Đồng ý. |
 
 Đừng bảo người dùng ChatGPT đi "tạo key không giới hạn IP" — họ không có chỗ để
 làm việc đó, và câu đó làm họ đi lạc.
