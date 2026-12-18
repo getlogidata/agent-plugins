@@ -1,8 +1,8 @@
 {
   "name": "logidata",
-  "displayName": "Logidata API",
-  "version": "0.1.2",
-  "description": "Kéo và phân tích dữ liệu TikTok Ads, TikTok Shop, Shopee, Google Ads, YouTube, Search Console, Google Sheets, Facebook Ads bằng API key Logidata. Trợ lý tự chọn endpoint, tự dựng tham số, trả dữ liệu thật.",
+  "displayName": "Logidata Velody",
+  "version": "0.1.3",
+  "description": "Kéo và phân tích dữ liệu TikTok Ads, TikTok Shop, Shopee, Google Ads, YouTube, Search Console, Google Sheets, Facebook Ads qua Logidata. Trợ lý tự chọn endpoint, tự dựng tham số, trả dữ liệu thật.",
   "author": {
     "name": "Logidata",
     "url": "https://logidata.vn"
