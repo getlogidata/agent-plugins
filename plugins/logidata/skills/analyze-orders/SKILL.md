@@ -12,9 +12,10 @@ description: Phân tích đơn hàng và doanh thu qua Logidata — số đơn, 
 Shopee Affiliate). Truyền chuỗi ngày vào là 400 — và 400 vẫn tính 1 request.
 
 **2. Đơn đã huỷ phải loại TRƯỚC khi cộng doanh thu.**
-Trạng thái `CANCELLED`, `IN_CANCEL` (Shopee) và tương đương ở TikTok Shop vẫn nằm
-trong danh sách đơn. Cộng hết vào là doanh thu phồng lên, và không ai phát hiện
-được từ con số cuối.
+Trạng thái `CANCELLED` (Shopee) và tương đương ở TikTok Shop vẫn nằm trong danh
+sách đơn. Cộng hết vào là doanh thu phồng lên, và không ai phát hiện được từ con
+số cuối. Đơn `IN_CANCEL` (đang chờ duyệt huỷ) **vẫn tính** cho tới khi huỷ xong,
+vì yêu cầu huỷ có thể bị từ chối.
 
 **3. Lọc theo thời điểm nào?** TikTok Shop lọc theo **thời điểm tạo đơn**
 (`time_range_field`). "Doanh thu tháng 9" theo ngày tạo đơn khác với theo ngày
